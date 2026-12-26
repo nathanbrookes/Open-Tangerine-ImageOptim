@@ -2,7 +2,7 @@
 
 > **This is a modified version of [Open Tangerine](https://github.com/sintaxerrorpvtltd/Open-Tangerine)**, changed in December 2026. It adds [Optimize Images](#optimize-images-for-the-web-on-mac-unreleased) to the Mac app, based on [ImageOptim](https://github.com/ImageOptim/ImageOptim). It is not an official release and is not affiliated with either project.
 >
-> The downloads, website and **Check for Updates** command described below belong to the original project, and its version does not include Optimize Images. To get this version, [build it from source](#create-the-app).
+> To get this version, [create the app](#create-the-app) on your Mac. Don't use the app's **Check for Updates** command: it leads to the original project's version, which does not include Optimize Images.
 
 <a href="https://www.trymacapps.com" target="_blank" rel="noopener">
   <img src="https://www.trymacapps.com/badge.png" alt="Featured on TryMacApps" width="200" height="67" />
@@ -27,17 +27,13 @@ Desktop packages are published only after both CI jobs pass conversion tests and
 
 Windows/Linux include image conversion, resize/rotate, image-to-PDF, PDF merge/split/text extraction, Word .docx to plain text or a text-only PDF, simple SRT/VTT, SHA-256 and optional FFmpeg media conversion. Windows adds an **opt-in experimental Explorer/Desktop Shift drag wheel and tray**, with a notch-style progress island for wheel conversions; Linux uses the app window. **No physical notch, HEIC/SVG, formatted Office conversion, OCR or full Mac editor parity in this edition.** Drop files into its window. Each failed file is reported independently. Originals and existing outputs are preserved. Workers have limits but are not an OS security sandbox; use trusted files. [Detailed limits](Desktop/README.md#limits-and-safety).
 
+The Windows glass wheel and tray are adapted from [VandanPatell’s contribution (#2)](https://github.com/sintaxerrorpvtltd/Open-Tangerine/pull/2), with additional drag/drop and shutdown checks.
+
 The illustrations below demonstrate the **Mac app**. The remaining Mac-specific sections describe its own capabilities.
 
-## Download for Mac
+## Get the Mac app
 
-*These downloads are the original project's version, without Optimize Images. For this version, [build it from source](#create-the-app).*
-
-**[Website, download and installation guide](https://sintaxerrorpvtltd.github.io/Open-Tangerine/)** · [GitHub releases](https://github.com/sintaxerrorpvtltd/Open-Tangerine/releases)
-
-Download the trial ZIP, quit the previous app, unzip, then drag Open Tangerine into Applications and choose Replace if updating. macOS may block this unnotarized trial; see the website for Apple's official per-app opening guidance. Never disable Gatekeeper globally. Check for Updates opens the website with your installed version; the website compares published releases and provides a manual download. No Apple Developer subscription is required for update checks or hosting.
-
-The Windows glass wheel and tray are adapted from [VandanPatell’s contribution (#2)](https://github.com/sintaxerrorpvtltd/Open-Tangerine/pull/2), with additional drag/drop and shutdown checks.
+There is no ready-made download of this version yet. **[Create the app on your Mac](#create-the-app)** by following the steps below.
 
 ## See it in motion
 
