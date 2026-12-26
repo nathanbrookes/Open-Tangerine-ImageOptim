@@ -4,10 +4,6 @@
 >
 > To get this version, [create the app](#create-the-app) on your Mac. The original project's downloads do not include Optimize Images.
 
-<a href="https://www.trymacapps.com" target="_blank" rel="noopener">
-  <img src="https://www.trymacapps.com/badge.png" alt="Featured on TryMacApps" width="200" height="67" />
-</a>
-
 A local file converter and toolbox for **macOS**, with an early **Windows/Linux desktop edition**, by **Sintax Error Private Limited**.
 Local processing, no account, no subscription. GPL-3.0-only. Safety limits apply.
 
@@ -165,7 +161,7 @@ Every menu command now has an icon. Company branding is corrected to **Sintax Er
 
 Appearance settings now offer **Pure black** (default) or **Glass** for the notch. The glass option uses native macOS material and falls back to black with Reduce Transparency. The wheel springs into view and lifts the highlighted segment; Reduce Motion disables these effects. Completed results have **Open** and **Show in Finder** actions. Results stay for eight seconds and remain visible while hovered. Settings show the actual installed version.
 
-Website analytics use a dedicated GoatCounter Railway project, with no PostHog connection. [Project activity](https://sintaxerrorpvtltd.github.io/Open-Tangerine/stats.html) shows GitHub ZIP counts and links to the private analytics dashboard. See [analytics setup](ANALYTICS.md) and the [DragShift comparison](DRAGSHIFT_COMPARISON.md).
+See the [DragShift comparison](DRAGSHIFT_COMPARISON.md) for the design background.
 
 ## What changed in 0.1.7
 
