@@ -2,7 +2,7 @@
 
 > **This is a modified version of [Open Tangerine](https://github.com/sintaxerrorpvtltd/Open-Tangerine)**, changed in December 2026. It adds [Optimize Images](#optimize-images-for-the-web-on-mac-unreleased) to the Mac app, based on [ImageOptim](https://github.com/ImageOptim/ImageOptim). It is not an official release and is not affiliated with either project.
 >
-> The downloads, website and **Check for Updates** command described below belong to the original project, and its version does not include Optimize Images. To get this version, [build it from source](#install-from-source).
+> The downloads, website and **Check for Updates** command described below belong to the original project, and its version does not include Optimize Images. To get this version, [build it from source](#create-the-app).
 
 <a href="https://www.trymacapps.com" target="_blank" rel="noopener">
   <img src="https://www.trymacapps.com/badge.png" alt="Featured on TryMacApps" width="200" height="67" />
@@ -31,7 +31,7 @@ The illustrations below demonstrate the **Mac app**. The remaining Mac-specific 
 
 ## Download for Mac
 
-*These downloads are the original project's version, without Optimize Images. For this version, [build it from source](#install-from-source).*
+*These downloads are the original project's version, without Optimize Images. For this version, [build it from source](#create-the-app).*
 
 **[Website, download and installation guide](https://sintaxerrorpvtltd.github.io/Open-Tangerine/)** · [GitHub releases](https://github.com/sintaxerrorpvtltd/Open-Tangerine/releases)
 
@@ -64,18 +64,81 @@ The Windows glass wheel and tray are adapted from [VandanPatell’s contribution
 
 *These are illustrated workflows, not screen recordings or conversion-speed benchmarks. The glass effect is an illustration of the native material. macOS 15+ developer trial; native Liquid Glass on macOS 26.*
 
-## Install from source
+## Create the app
 
-Requires **macOS 15 or later**, Xcode 26 / compatible Command Line Tools, and Git. The build script uses Apple's Swift compiler directly; no package manager or third-party Swift dependencies are required. Building with the macOS 26 SDK renders the native Liquid Glass surfaces; older toolchains substitute a translucent material with the same shapes, while binaries built with older SDKs retain the material fallback even on macOS 26.
+There is no ready-made download of this version, so you build the app on your own Mac. You don't need programming experience: copy each command below into **Terminal** (in Applications → Utilities) and press Return.
+
+**You need** macOS 15 or later and Apple's free developer tools.
+
+### 1. Install Apple's developer tools
 
 ```sh
-git clone https://github.com/nathanbrookes/Open-Tangerine-ImageOptim.git
-cd Open-Tangerine-ImageOptim
-./scripts/build-app.sh
-open "dist/Open Tangerine.app"
+xcode-select --install
 ```
 
-To keep the app, drag `dist/Open Tangerine.app` into your Applications folder in Finder. The local build is ad-hoc signed, not Apple-notarized. We do not recommend disabling Gatekeeper. A signed, notarized release and automatic updates are planned.
+Click **Install** in the window that appears and wait for it to finish. If Terminal says the tools are already installed, continue with step 2.
+
+### 2. Download the source code
+
+```sh
+cd ~/Downloads
+git clone https://github.com/nathanbrookes/Open-Tangerine-ImageOptim.git
+cd Open-Tangerine-ImageOptim
+```
+
+Without Git: [download the ZIP](https://github.com/nathanbrookes/Open-Tangerine-ImageOptim/archive/refs/heads/main.zip), unzip it, type `cd ` (with a space) in Terminal, drag the unzipped folder into the Terminal window and press Return.
+
+### 3. Build the app
+
+```sh
+bash scripts/build-app.sh
+```
+
+This can take several minutes, with no progress shown at times. Many `warning:` messages are normal. It worked if one of the last lines starts with `Built` and ends like this:
+
+```text
+.../dist/Open Tangerine.app (arm64, macOS 15.0+)
+```
+
+### 4. Install and open it
+
+If Open Tangerine is already running, quit it first. Then show the finished app in Finder:
+
+```sh
+open dist
+```
+
+Drag **Open Tangerine** into your **Applications** folder, choose **Replace** if asked, and open it from there. It has no Dock icon: look for it in the menu bar at the top right of the screen. **Optimize Images…** is in that menu.
+
+### Get a newer version later
+
+In the same folder, download the changes, then repeat steps 3 and 4. If you used the ZIP, download it again instead.
+
+```sh
+git pull
+```
+
+Don't use **Check for Updates** in the app: it leads to the original project's version, which does not include Optimize Images.
+
+### If the build fails
+
+Save the output to a file and show the important lines:
+
+```sh
+bash scripts/build-app.sh > build.log 2>&1
+grep -E "error:|failed" build.log; tail -5 build.log
+```
+
+- `No such file or directory`: Terminal is in the wrong folder. Repeat the `cd` part of step 2.
+- `xcrun: error` or `invalid active developer path`: repeat step 1.
+- Errors in the Swift code: update macOS and the developer tools in System Settings → General → Software Update, then try again.
+
+### Good to know
+
+- The app is signed for local use only, not notarized by Apple. It opens normally on the Mac that built it, but macOS will warn anyone you send it to. We do not recommend disabling Gatekeeper.
+- The build is for your Mac's own processor. For one app that runs on both Intel and Apple silicon Macs, use `BUILD_UNIVERSAL=1 bash scripts/build-app.sh`.
+- The build uses Apple's Swift compiler directly and needs no package manager. The image optimizers are built from the archives in [Vendor/Optimizers](Vendor/Optimizers/README.md); nothing else is downloaded.
+- Tools with the macOS 26 SDK (Xcode 26) give the native Liquid Glass look on macOS 26. Older tools use a similar translucent material.
 
 Optional: install FFmpeg from your trusted package manager (`brew install ffmpeg` if you already use Homebrew). Settings → Formats shows whether FFmpeg is available. It is already present on the development Mac. We do not bundle or silently download it.
 
