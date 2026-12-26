@@ -319,13 +319,19 @@ struct SettingsView: View {
                     Text("Free to use. Open to make better.")
                         .font(.caption).foregroundStyle(.secondary)
                 }
-                HStack(spacing: 5) {
-                    Text("Made with")
-                    Image(systemName: "heart.fill").foregroundStyle(Theme.accent).accessibilityLabel("love")
-                    Text("by")
-                    Link("Hemaangg", destination: URL(string: "https://www.instagram.com/hemaangg/")!)
-                        .fontWeight(.semibold)
-                        .help("Visit Hemaangg on Instagram")
+                VStack(spacing: 5) {
+                    HStack(spacing: 5) {
+                        Text("Made with")
+                        Image(systemName: "heart.fill").foregroundStyle(Theme.accent).accessibilityLabel("love")
+                        Text("by")
+                        Link("Hemaangg", destination: URL(string: "https://www.instagram.com/hemaangg/")!)
+                            .fontWeight(.semibold)
+                            .help("Visit Hemaangg on Instagram")
+                    }
+                    HStack(spacing: 5) {
+                        Text("Modified by")
+                        Text("Nathan Brookes").fontWeight(.semibold)
+                    }
                 }
                 .font(.system(size: 13))
                 .padding(.top, 2)

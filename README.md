@@ -1,8 +1,8 @@
 # Open Tangerine
 
-> **This is a modified version of [Open Tangerine](https://github.com/sintaxerrorpvtltd/Open-Tangerine)**, changed in December 2026. It adds [Optimize Images](#optimize-images-for-the-web-on-mac-unreleased) to the Mac app, based on [ImageOptim](https://github.com/ImageOptim/ImageOptim). It is not an official release and is not affiliated with either project.
+> **This is a modified version of [Open Tangerine](https://github.com/sintaxerrorpvtltd/Open-Tangerine)**, changed in December 2026. It adds [Optimize Images](#optimize-images-for-the-web-on-mac-unreleased) to the Mac app, based on [ImageOptim](https://github.com/ImageOptim/ImageOptim), and removes the update check, which led to the original project's downloads. It is not an official release and is not affiliated with either project.
 >
-> To get this version, [create the app](#create-the-app) on your Mac. Don't use the app's **Check for Updates** command: it leads to the original project's version, which does not include Optimize Images.
+> To get this version, [create the app](#create-the-app) on your Mac. The original project's downloads do not include Optimize Images.
 
 <a href="https://www.trymacapps.com" target="_blank" rel="noopener">
   <img src="https://www.trymacapps.com/badge.png" alt="Featured on TryMacApps" width="200" height="67" />
@@ -114,7 +114,7 @@ In the same folder, download the changes, then repeat steps 3 and 4. If you used
 git pull
 ```
 
-Don't use **Check for Updates** in the app: it leads to the original project's version, which does not include Optimize Images.
+The app does not check for new versions, so look at this page for changes.
 
 ### If the build fails
 
@@ -220,7 +220,7 @@ The active format matrix describes **176 potential routes** and **27 tool types*
 - This is not a security-certified sanitizer. Metadata editing and visible redaction should not be relied on to anonymize sensitive documents. Review exported files.
 - Heavy native operations can temporarily block the interface. Cancellation is best-effort for external processes. Worker isolation and timeouts are release gates.
 - No App Sandbox, notarization, automatic updates, Intel-specific verification or complete accessibility audit yet.
-- No AI service is implemented, so there is no API key or usage charge. Update checks contact GitHub; file processing stays local. Future AI integrations must be opt-in and bring-your-own-key.
+- No AI service is implemented, so there is no API key or usage charge. This version does not check for updates; file processing stays local. Future AI integrations must be opt-in and bring-your-own-key.
 
 ## Development
 

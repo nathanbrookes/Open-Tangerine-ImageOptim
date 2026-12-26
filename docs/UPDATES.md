@@ -1,5 +1,7 @@
 # Updates and notch · 0.1.2
 
+> The update check described here is part of the original project. It has been removed from this modified version.
+
 Notch is the new default, including a one-time migration from earlier trials. Users can switch back to Card afterward. The original citrus character animates at 12 frames/second while work is active, stops when idle and respects Reduce Motion. Up to three job rows are visible; larger batches scroll. No Codex hooks, agent monitoring or permissions were added.
 
 The referenced app was [Coucou](https://github.com/Louis-CFM/coucou). Its source is MIT but [LICENSE-ASSETS.md](https://github.com/Louis-CFM/coucou/blob/main/LICENSE-ASSETS.md) reserves the Mochi character, expressions and animations. No Coucou source or artwork was copied. Open Tangerine uses its own citrus character.
