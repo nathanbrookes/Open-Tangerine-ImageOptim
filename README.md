@@ -1,5 +1,9 @@
 # Open Tangerine
 
+> **This is a modified version of [Open Tangerine](https://github.com/sintaxerrorpvtltd/Open-Tangerine)**, changed in December 2026. It adds [Optimize Images](#optimize-images-for-the-web-on-mac-unreleased) to the Mac app, based on [ImageOptim](https://github.com/ImageOptim/ImageOptim). It is not an official release and is not affiliated with either project.
+>
+> The downloads, website and **Check for Updates** command described below belong to the original project, and its version does not include Optimize Images. To get this version, [build it from source](#install-from-source).
+
 <a href="https://www.trymacapps.com" target="_blank" rel="noopener">
   <img src="https://www.trymacapps.com/badge.png" alt="Featured on TryMacApps" width="200" height="67" />
 </a>
@@ -26,6 +30,8 @@ Windows/Linux include image conversion, resize/rotate, image-to-PDF, PDF merge/s
 The illustrations below demonstrate the **Mac app**. The remaining Mac-specific sections describe its own capabilities.
 
 ## Download for Mac
+
+*These downloads are the original project's version, without Optimize Images. For this version, [build it from source](#install-from-source).*
 
 **[Website, download and installation guide](https://sintaxerrorpvtltd.github.io/Open-Tangerine/)** · [GitHub releases](https://github.com/sintaxerrorpvtltd/Open-Tangerine/releases)
 
@@ -63,8 +69,8 @@ The Windows glass wheel and tray are adapted from [VandanPatell’s contribution
 Requires **macOS 15 or later**, Xcode 26 / compatible Command Line Tools, and Git. The build script uses Apple's Swift compiler directly; no package manager or third-party Swift dependencies are required. Building with the macOS 26 SDK renders the native Liquid Glass surfaces; older toolchains substitute a translucent material with the same shapes, while binaries built with older SDKs retain the material fallback even on macOS 26.
 
 ```sh
-git clone https://github.com/sintaxerrorpvtltd/Open-Tangerine.git
-cd Open-Tangerine
+git clone https://github.com/nathanbrookes/Open-Tangerine-ImageOptim.git
+cd Open-Tangerine-ImageOptim
 ./scripts/build-app.sh
 open "dist/Open Tangerine.app"
 ```
