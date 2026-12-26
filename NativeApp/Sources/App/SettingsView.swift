@@ -330,7 +330,9 @@ struct SettingsView: View {
                     }
                     HStack(spacing: 5) {
                         Text("Modified by")
-                        Text("Nathan Brookes").fontWeight(.semibold)
+                        Link("Nathan Brookes", destination: URL(string: "https://github.com/nathanbrookes")!)
+                            .fontWeight(.semibold)
+                            .help("Visit Nathan Brookes on GitHub")
                     }
                 }
                 .font(.system(size: 13))
